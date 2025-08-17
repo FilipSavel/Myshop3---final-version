@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}{{ view.object|default:"Nový produkt" }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>{% if view.object %}Upravit produkt{% else %}Nový produkt{% endif %}</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-success">💾 Uložit</button>
+        <a href="{% url 'product_list' %}" class="btn btn-secondary">Zpět</a>
+    </form>
+</div>
+{% endblock %}
